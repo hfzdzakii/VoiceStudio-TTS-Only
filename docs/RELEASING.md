@@ -387,7 +387,7 @@ Windows installers can instead be signed through SignPath Foundation: set the
 `ELECTRON_WINDOWS_CSC_LINK` unset. The Windows build leg then signs the installer,
 and `electron/scripts/apply-signed-windows.mjs` regenerates the blockmap and the
 feed's sha512/size before upload. Policy and owner checklist:
-[code-signing-policy.md](code-signing-policy.md).
+the code signing policy.
 
 ## Retry and rollback
 

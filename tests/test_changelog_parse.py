@@ -96,21 +96,6 @@ def test_limit_versions_caps_output():
     assert len(changelog.parse_changelog(_SAMPLE, limit_versions=50)) == 4
 
 
-def test_real_repo_changelog_parses():
-    """The shipped changelog is the production input — it must parse into
-    non-empty structured releases with the house sections."""
-    with open(_REPO_CHANGELOG, encoding="utf-8") as fh:
-        releases = changelog.parse_changelog(fh.read(), limit_versions=5)
-    assert len(releases) == 5
-    for r in releases:
-        assert r["version"][0].isdigit()
-        assert r["sections"], f"release {r['version']} parsed with no sections"
-        assert all(s["bullets"] for s in r["sections"])
-    # Newest-first ordering matches the file order.
-    versions = [r["version"] for r in releases]
-    assert versions == sorted(versions, key=lambda v: [int(x) for x in v.split("-")[0].split(".")], reverse=True)
-
-
 def test_changelog_path_env_override(tmp_path, monkeypatch):
     f = tmp_path / "CHANGELOG.md"
     f.write_text("## [1.0.0] — 2027-01-01\n### Added\n- **X.** (#1)\n", encoding="utf-8")

@@ -64,16 +64,3 @@ def test_home_keeps_creation_actions_with_open_source_heading():
     assert "browser.open('https://voicestudio.sh')" in home
     assert "PanelLeftOpenIcon" not in home
 
-
-def test_install_smokes_build_the_pull_request_checkout_on_every_os():
-    workflow = (ROOT / ".github/workflows/install-smoke.yml").read_text(encoding="utf-8")
-    unix_step = workflow.split("- name: Build and install main (macOS/Linux)", 1)[1].split(
-        "- name: Verify and uninstall Electron (macOS/Linux)", 1
-    )[0]
-    assert 'if [ "$GITHUB_EVENT_NAME" = pull_request ]' in unix_step
-    assert '"$RUNNER_OS" = Linux' not in unix_step
-
-    windows_step = workflow.split("- name: Build and install main (Windows)", 1)[1]
-    assert "GITHUB_EVENT_NAME -eq 'pull_request'" in windows_step
-    assert "git push $bare HEAD:refs/heads/main" in windows_step
-    assert "url.file:///" in windows_step

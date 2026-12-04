@@ -18,7 +18,7 @@
 
 | Need | Reference |
 | --- | --- |
-| Contribute | [Contributing](../.github/CONTRIBUTING.md) · [Electron development](../electron/README.md) |
+| Contribute | Contributing · [Electron development](../electron/README.md) |
 | Repository layout | [Project structure](STRUCTURE.md) |
 | Shipping capabilities | [Feature catalog](feature-catalog.md) · [Electron parity](../electron/PARITY.md) |
 | Planned work | [Live roadmap](ROADMAP.md) |

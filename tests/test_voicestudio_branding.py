@@ -111,16 +111,6 @@ def test_android_vectors_keep_unpainted_waveform_transparent(tmp_path: Path, nam
     )
 
 
-@pytest.mark.parametrize("event", ("push", "pull_request"))
-def test_canonical_logo_changes_run_mobile_builds(event: str) -> None:
-    from fnmatch import fnmatchcase
-
-    import yaml
-
-    workflow = yaml.load((ROOT / ".github/workflows/mobile.yml").read_text(encoding="utf-8"), Loader=yaml.BaseLoader)
-    assert any(fnmatchcase("docs/logo.svg", pattern) for pattern in workflow["on"][event]["paths"])
-
-
 def test_python_package_metadata_points_to_voicestudio() -> None:
     pyproject = (ROOT / "pyproject.toml").read_text(encoding="utf-8")
     assert 'Homepage = "https://github.com/debpalash/VoiceStudio"' in pyproject

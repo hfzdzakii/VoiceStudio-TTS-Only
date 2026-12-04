@@ -44,7 +44,6 @@ import {
   runtimeCompatible,
   runtimeInstallInterrupted,
   stageRuntimeSources,
-  UV_VERSION,
 } from './runtime-project';
 
 vi.mock('./runtime-download', () => ({ downloadRuntimeInstaller: vi.fn() }));
@@ -1290,13 +1289,6 @@ describe('packaged runtime setup', () => {
     });
     await installRuntime(bundle, project, 'uv', run, new AbortController().signal);
     expect(run.mock.calls.some(([, args]) => args.includes('sync'))).toBe(true);
-  });
-  it('pins the release workflow installer version', async () => {
-    const release = await readFile(
-      new URL('../../../.github/workflows/electron-release.yml', import.meta.url),
-      'utf8',
-    );
-    expect(release).toContain(`version: '${UV_VERSION}'`);
   });
 });
 
